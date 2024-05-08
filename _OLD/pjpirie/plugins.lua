@@ -55,6 +55,20 @@ return require('packer').startup({
     use {
       'weilbith/nvim-code-action-menu',
     }
+    use {
+      "nathom/filetype.nvim",
+      config = function()
+        require("filetype").setup {
+          overrides = {
+            extensions = {
+              tf = "terraform",
+              tfvars = "terraform",
+              tfstate = "json",
+            },
+          },
+        }
+      end,
+    }
 
     -- Colorschemes
     use 'folke/lsp-colors.nvim'
@@ -189,7 +203,7 @@ return require('packer').startup({
     --[[   end ]]
     --[[ }) ]]
     -- Montion
-    use 'ggandor/lightspeed.nvim'
+    -- use 'ggandor/lightspeed.nvim'
     --[[ use { ]]
     --[[   'phaazon/hop.nvim', ]]
     --[[   branch = 'v2', -- optional but strongly recommended ]]
@@ -254,6 +268,9 @@ return require('packer').startup({
     --[[     { 'neovim/nvim-lspconfig' }, ]]
     --[[   }, ]]
     --[[ }) ]]
+    use { 'folke/neodev.nvim' }
+    use { 'folke/flash.nvim' }
+
     use {
       "nvim-neotest/neotest",
       requires = {
@@ -261,9 +278,12 @@ return require('packer').startup({
         "nvim-treesitter/nvim-treesitter",
         'haydenmeade/neotest-jest',
         "antoinemadec/FixCursorHold.nvim",
-        'mfussenegger/nvim-dap'
+        'mfussenegger/nvim-dap',
+        'folke/neodev.nvim'
       }
     }
+    -- use 'andersevenrud/nvim_context_vt'
+    use 'lukas-reineke/indent-blankline.nvim'
     --[[ use { ]]
     --[[   'glepnir/dashboard-nvim', ]]
     --[[   event = 'VimEnter', requires = { 'nvim-tree/nvim-web-devicons' } ]]

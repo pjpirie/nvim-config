@@ -4,7 +4,7 @@ if not status_ok then
 	return
 end
 
-require("pjpirie.lsp.lsp-installer")
+-- require("pjpirie.lsp.lsp-installer")
 require("pjpirie.lsp.handlers").setup()
 require("typescript").setup({
   disable_commands = false, -- prevent the plugin from creating Vim commands

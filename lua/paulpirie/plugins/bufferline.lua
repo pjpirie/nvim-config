@@ -1,0 +1,411 @@
+return {
+	"akinsho/bufferline.nvim",
+	dependencies = { "nvim-tree/nvim-web-devicons" },
+	version = "*",
+	opts = {
+		options = {
+			mode = "buffers",
+			numbers = "none", -- | "ordinal" | "buffer_id" | "both" | function({ ordinal, id, lower, raise }): string,
+			close_command = "Bdelete! %d", -- can be a string | function, see "Mouse actions"
+			right_mouse_command = "Bdelete! %d", -- can be a string | function, see "Mouse actions"
+			left_mouse_command = "buffer %d", -- can be a string | function, see "Mouse actions"
+			middle_mouse_command = nil, -- can be a string | function, see "Mouse actions"
+			-- NOTE: this plugin is designed with this icon in mind,
+			-- and so changing this is NOT recommended, this is intended
+			-- as an escape hatch for people who cannot bear it for whatever reason
+			indicator = { icon = "", style = "icon" },
+			--[[ indicator = {icon = '', style = 'icon' }, ]]
+			enforce_regular_tabs = true,
+			buffer_close_icon = "",
+			-- buffer_close_icon = '',
+			modified_icon = "●",
+			close_icon = "",
+			-- close_icon = '',
+			left_trunc_marker = "",
+			right_trunc_marker = "",
+			--- name_formatter can be used to change the buffer's label in the bufferline.
+			--- Please note some names can/will break the
+			--- bufferline so use this at your discretion knowing that it has
+			--- some limitations that will *NOT* be fixed.
+			-- name_formatter = function(buf)  -- buf contains a "name", "path" and "bufnr"
+			--   -- remove extension from markdown files for example
+			--   if buf.name:match('%.md') then
+			--     return vim.fn.fnamemodify(buf.name, ':t:r')
+			--   end
+			-- end,
+			max_name_length = 30,
+			max_prefix_length = 30, -- prefix used when a buffer is de-duplicated
+			tab_size = 21,
+			diagnostics = "nvim_lsp", -- | "nvim_lsp" | "coc",
+			diagnostics_update_in_insert = false,
+			-- diagnostics_indicator = function(count, level, diagnostics_dict, context)
+			--   return "("..count..")"
+			-- end,
+			-- NOTE: this will be called a lot so don't do any heavy processing here
+			-- custom_filter = function(buf_number)
+			--   -- filter out filetypes you don't want to see
+			--   if vim.bo[buf_number].filetype ~= "<i-dont-want-to-see-this>" then
+			--     return true
+			--   end
+			--   -- filter out by buffer name
+			--   if vim.fn.bufname(buf_number) ~= "<buffer-name-I-dont-want>" then
+			--     return true
+			--   end
+			--   -- filter out based on arbitrary rules
+			--   -- e.g. filter out vim wiki buffer from tabline in your work repo
+			--   if vim.fn.getcwd() == "<work-repo>" and vim.bo[buf_number].filetype ~= "wiki" then
+			--     return true
+			--   end
+			-- end,
+			custom_areas = {
+				right = function()
+					local result = {}
+					local seve = vim.diagnostic.severity
+					local error = #vim.diagnostic.get(0, { severity = seve.ERROR })
+					local warning = #vim.diagnostic.get(0, { severity = seve.WARN })
+					local info = #vim.diagnostic.get(0, { severity = seve.INFO })
+					local hint = #vim.diagnostic.get(0, { severity = seve.HINT })
+
+					if error ~= 0 then
+						table.insert(result, { text = "  " .. error, fg = "#EC5241" })
+					end
+
+					if warning ~= 0 then
+						table.insert(result, { text = "  " .. warning, fg = "#EFB839" })
+					end
+
+					if hint ~= 0 then
+						table.insert(result, { text = "  " .. hint, fg = "#A3BA5E" })
+					end
+
+					if info ~= 0 then
+						table.insert(result, { text = "  " .. info, fg = "#7EA9A7" })
+					end
+					return result
+				end,
+			},
+			offsets = { { filetype = "NvimTree", text = "Paul's File Tree", padding = 1 } },
+			show_buffer_icons = true,
+			show_buffer_close_icons = false,
+			show_close_icon = false,
+			themable = true,
+			show_tab_indicators = true,
+			persist_buffer_sort = true, -- whether or not custom sorted buffers should persist
+			-- can also be a table containing 2 custom separators
+			-- [focused and unfocused]. eg: { '|', '|' }
+			separator_style = "", -- | "thick" | "thin" | { 'any', 'any' },
+			--[[ separator_style = { '', '' }, -- | "thick" | "thin" | { 'any', 'any' }, ]]
+			always_show_bufferline = true,
+			-- sort_by = 'id' | 'extension' | 'relative_directory' | 'directory' | 'tabs' | function(buffer_a, buffer_b)
+			--   -- add custom logic
+			--   return buffer_a.modified > buffer_b.modified
+			-- end
+			--[[   groups = { ]]
+			--[[     options = { ]]
+			--[[       toggle_hidden_on_enter = true -- when you re-enter a hidden group this options re-opens that group so the buffer is visible ]]
+			--[[]]
+			--[[     }, ]]
+			--[[     seperator = { ]]
+			--[[       tab = '', ]]
+			--[[     }, ]]
+			--[[     items = { ]]
+			--[[       { ]]
+			--[[         name = "", -- Mandatory ]]
+			--[[         highlight = { underline = true, sp = "blue" }, -- Optional ]]
+			--[[         icon = "", -- Optional ]]
+			--[[         matcher = function(buf) -- Mandatory ]]
+			--[[           return buf.filename:match('%.test') or buf.filename:match('%.spec') ]]
+			--[[         end, ]]
+			--[[         separator = { -- Optional ]]
+			--[[           style = require('bufferline.groups').separator.tab ]]
+			--[[         }, ]]
+			--[[       }, ]]
+			--[[       { ]]
+			--[[         name = "", ]]
+			--[[         highlight = { undercurl = true, sp = 'green' }, ]]
+			--[[         matcher = function(buf) ]]
+			--[[           return buf.filename:match('%.md') or buf.filename:match('%.txt') ]]
+			--[[         end, ]]
+			--[[         separator = { -- Optional ]]
+			--[[           style = require('bufferline.groups').separator.tab ]]
+			--[[         }, ]]
+			--[[       } ]]
+			--[[     } ]]
+			--[[   }, ]]
+		},
+		highlights = {
+			indicator_selected = {
+				fg = "#fabd2f",
+				bg = "#282828",
+			},
+		},
+		--[[ highlights = { ]]
+		--[[ fill = { ]]
+		--[[   fg = '#1d2021', ]]
+		--[[   bg = '#fabd2f' ]]
+		--[[   fg = '#282828', ]]
+		--[[   bg = '#282828' ]]
+		--[[ }, ]]
+		--[[ background = { ]]
+		--[[   fg = '#fabd2f', ]]
+		--[[   bg = '#282828' ]]
+		--[[ }, ]]
+		--[[ tab = { ]]
+		--[[   fg = '#282828', ]]
+		--[[   bg = '#fabd2f' ]]
+		--[[ }, ]]
+		--[[ tab_selected = { ]]
+		--[[   bg = '#282828', ]]
+		--[[   fg = '#fabd2f' ]]
+		--[[ }, ]]
+		--[[ indicator_selected = { ]]
+		--[[   fg = '#b16286', ]]
+		--[[   bg = '#282828', ]]
+		--[[ }, ]]
+		--[[ tab_close = { ]]
+		--[[   fg = '#fbf1c7', ]]
+		--[[   bg = '#a89984' ]]
+		--[[ }, ]]
+		--[[ separator = { ]]
+		--[[   fg = '#282828', ]]
+		--[[   bg = '#b16285' ]]
+		--[[ }, ]]
+		--[[ separator_selected = { ]]
+		--[[   fg = '#0000ff', ]]
+		--[[   bg = '#ff0000' ]]
+		--[[ }, ]]
+		--[[ separator_visible = { ]]
+		--[[   fg = '#00ff00', ]]
+		--[[   bg = '#ff00ff', ]]
+		--[[ }, ]]
+		--[[ close_button = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ close_button_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ close_button_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ buffer = { ]]
+		--[[   fg = '#fabd2f', ]]
+		--[[   bg = '#fabd2f', ]]
+		--[[ }, ]]
+		--[[ buffer_visible = { ]]
+		--[[   fg = '#fabd2f', ]]
+		--[[   bg = '#fabd2f', ]]
+		--[[ }, ]]
+		--[[ buffer_selected = { ]]
+		--[[   fg = '#b16286', ]]
+		--[[   bg = '#b16286', ]]
+		--[[   bg = '#fabd2f', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true, ]]
+		--[[ }, ]]
+		--[[ numbers = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[ }, ]]
+		--[[ numbers_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[ }, ]]
+		--[[ numbers_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ diagnostic = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[ }, ]]
+		--[[ diagnostic_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[ }, ]]
+		--[[ diagnostic_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ hint = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ hint_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ hint_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ hint_diagnostic = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ hint_diagnostic_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ hint_diagnostic_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ info = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ info_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ info_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ info_diagnostic = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ info_diagnostic_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ info_diagnostic_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ warning = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ warning_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ warning_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ warning_diagnostic = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ warning_diagnostic_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ warning_diagnostic_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   sp = warning_diagnostic_fg, ]]
+		--[[   bold = true, ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ error = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ error_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ error_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ error_diagnostic = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ error_diagnostic_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ error_diagnostic_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   sp = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ modified = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ modified_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ modified_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>' ]]
+		--[[ }, ]]
+		--[[ duplicate_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   italic = true, ]]
+		--[[ }, ]]
+		--[[ duplicate_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ duplicate = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   italic = true ]]
+		--[[ }, ]]
+		--[[ pick_selected = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true, ]]
+		--[[ }, ]]
+		--[[ pick_visible = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true, ]]
+		--[[ }, ]]
+		--[[ pick = { ]]
+		--[[   fg = '<colour-value-here>', ]]
+		--[[   bg = '<colour-value-here>', ]]
+		--[[   bold = true, ]]
+		--[[   italic = true, ]]
+		--[[ }, ]]
+		--[[ }, ]]
+	},
+}

@@ -98,7 +98,6 @@ keymap("n", "<leader>0",
 keymap("n", "<c-t>", "<cmd>Telescope live_grep<cr>", opts)
 keymap('n', '<c-f>', ':lua require("telescope").extensions.lines.lines()<CR>', opts)
 
-keymap('n', '<leader>e', ':NvimTreeToggle<CR>', opts)
 
 keymap('n', '<leader>`', ':ToggleTerm<CR>', opts)
 keymap('n', '<leader>f', ':Format<CR>', opts)
@@ -116,7 +115,7 @@ keymap("n", "<leader>ns", ":lua require('package-info').show()<cr>", opts)
 keymap("n", "<leader>sv", ":source ~/.config/nvim/init.lua <cr>", opts)
 keymap("n", "<leader>s", ":CodeActionMenu<CR>", opts)
 keymap("n", "<leader>w", ":w<CR>", opts)
-
+keymap("n", "s", "<cmd>lua require('flash').jump()<CR>", opts)
 -- keymap("n", "<leader><leader>r", ]]
 --   [[<cmd>lua require('telescope').extensions.recent_files.pick()<CR>]], opts)
 
