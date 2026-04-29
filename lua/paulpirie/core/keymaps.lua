@@ -9,8 +9,8 @@ local keymap = vim.api.nvim_set_keymap
 vim.cmd([[ command! Format execute 'lua vim.lsp.buf.format()' ]])
 keymap("", "<Space>", "<Nop>", opts)
 
-keymap("n", "K", "<cmd>lua vim.lsp.buf.hover()<CR>", opts)
-keymap("n", "<leader>ca", "<cmd>CodeActionMenu<CR>", opts)
+-- keymap("n", "oldK", "<cmd>lua vim.lsp.buf.hover()<CR>", opts)
+-- keymap("n", "<leader>ca", "<cmd>CodeActionMenu<CR>", opts)
 keymap(
 	"n",
 	"<leader>k",
@@ -21,6 +21,20 @@ keymap("n", "<leader>tw", "<cmd>lua require('neotest').run.run({ jestCommand = '
 keymap("n", "<leader>to", "<cmd>lua require('neotest').output.open({enter = false, short = true})<cr>", opts)
 keymap("n", "<leader>tr", "<cmd>lua require('neotest').run.run({ jestCommand = 'yarn test'})<cr>", opts)
 keymap("n", "<leader>t<leader>", "<cmd>lua require('neotest').summary.toggle()<cr>", opts)
+
+-- Open compiler
+keymap("n", "<F6>", "<cmd>CompilerOpen<cr>", opts)
+
+keymap(
+	"n",
+	"<S-F6>",
+	"<cmd>CompilerStop<cr>" -- (Optional, to dispose all tasks before redo)
+		.. "<cmd>CompilerRedo<cr>",
+	opts
+)
+
+-- Toggle compiler results
+keymap("n", "<S-F7>", "<cmd>CompilerToggleResults<cr>", { noremap = true, silent = true })
 -- Normal --
 -- Better window navigation
 keymap("n", "<C-h>", "<C-w>h", opts)
@@ -137,3 +151,7 @@ keymap("n", "s", "<cmd>lua require('flash').jump()<CR>", opts)
 --[[ keymap('n', 'T', ]]
 --[[   ":lua require'hop'.hint_char1({ direction = require'hop.hint'.HintDirection.BEFORE_CURSOR, current_line_only = false , hint_offset = 1 })<cr>" ]]
 --[[   , {}) ]]
+--
+
+keymap("n", "<leader>db", ":DapToggleBreakpoint<CR>", opts)
+keymap("n", "<leader>dr", ":DapContinue<CR>", opts)

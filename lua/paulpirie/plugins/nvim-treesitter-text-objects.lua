@@ -1,6 +1,5 @@
 return {
 	"nvim-treesitter/nvim-treesitter-textobjects",
-	lazy = true,
 	config = function()
 		require("nvim-treesitter.configs").setup({
 			textobjects = {
@@ -56,9 +55,9 @@ return {
 						["<leader>nm"] = "@function.outer", -- swap function with next
 					},
 					swap_previous = {
-						["<leader>pa"] = "@parameter.inner", -- swap parameters/argument with prev
-						["<leader>p:"] = "@property.outer", -- swap object property with prev
-						["<leader>pm"] = "@function.outer", -- swap function with previous
+						-- ["<leader>pa"] = "@parameter.inner", -- swap parameters/argument with prev
+						-- ["<leader>p:"] = "@property.outer", -- swap object property with prev
+						-- ["<leader>pm"] = "@function.outer", -- swap function with previous
 					},
 				},
 				move = {
@@ -113,4 +112,5 @@ return {
 		vim.keymap.set({ "n", "x", "o" }, "t", ts_repeat_move.builtin_t)
 		vim.keymap.set({ "n", "x", "o" }, "T", ts_repeat_move.builtin_T)
 	end,
+	lazy = true,
 }

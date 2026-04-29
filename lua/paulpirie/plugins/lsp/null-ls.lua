@@ -14,6 +14,7 @@ return {
 
 		mason_null_ls.setup({
 			ensure_installed = {
+				"biome",
 				"prettier", -- prettier formatter
 				"stylua", -- lua formatter
 				"black", -- python formatter
@@ -37,6 +38,7 @@ return {
 			sources = {
 				--  to disable file types use
 				--  "formatting.prettier.with({disabled_filetypes: {}})" (see null-ls docs)
+				formatting.biome,
 				formatting.prettier.with({
 					extra_filetypes = { "svelte" },
 				}), -- js/ts formatter

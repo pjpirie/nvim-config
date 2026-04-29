@@ -1,4 +1,8 @@
 local o = vim.opt
+local g = vim.g
+
+-- g.python3_host_prog = "/home/linuxbrew/.linuxbrew/bin/python3"
+g.python3_host_prog = "/usr/bin/python3"
 
 o.backup = false
 o.clipboard = "unnamedplus"
@@ -33,11 +37,10 @@ o.wrap = false
 o.guifont = "monospace:h17"
 o.termguicolors = true
 
-o.shortmess:append "c"
+o.shortmess:append("c")
 
-vim.cmd "set whichwrap+=<,>,[,],h,l"
-vim.cmd [[set iskeyword+=-]]
-vim.cmd "set nocompatible"
-vim.cmd "filetype plugin on"
-vim.cmd "syntax on"
-
+vim.cmd("set whichwrap+=<,>,[,],h,l")
+vim.cmd([[set iskeyword+=-]])
+vim.cmd("set nocompatible")
+vim.cmd("filetype plugin on")
+vim.cmd("syntax on")
